@@ -2750,3 +2750,269 @@ footer p {
     }
 
 }
+
+/* =====================================================
+   ZIYO MOBILE — MOBILE COMPACT VERSION PRO
+   TELEFON EKRANLARI UCHUN
+===================================================== */
+
+@media (max-width: 600px) {
+
+    /* HEADER */
+
+    .header {
+        min-height: 60px;
+        padding: 9px 4%;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .header-actions button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .navbar {
+        gap: 17px;
+        padding: 5px 0;
+    }
+
+    .navbar a {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+        padding: 25px 4%;
+        gap: 8px;
+    }
+
+    .hero-content .subtitle {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .hero-content > p:not(.subtitle) {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 17px;
+    }
+
+    .hero-content .main-btn {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+
+    .hero-image {
+        height: 230px;
+    }
+
+
+    /* BRENDLAR */
+
+    .brands {
+        padding: 25px 4%;
+    }
+
+    .brands h2 {
+        font-size: 21px;
+        margin-bottom: 17px;
+    }
+
+    .brand-list {
+        gap: 7px;
+    }
+
+    .brand-list button {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+
+    /* MAHSULOTLAR */
+
+    .products-section {
+        padding: 25px 3%;
+    }
+
+    .section-heading {
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .catalog-controls {
+        gap: 7px;
+    }
+
+    .catalog-controls input,
+    .catalog-controls select {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+
+    /* MAHSULOT KARTALARI */
+
+    .product-card {
+        min-width: 0;
+        padding: 9px;
+        border-radius: 10px;
+    }
+
+    .product-card img {
+        height: 125px;
+        padding: 5px;
+        border-radius: 7px;
+    }
+
+    .product-card h3 {
+        font-size: 12px;
+        line-height: 1.4;
+        margin: 9px 0 5px;
+    }
+
+    .product-card .brand-name {
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
+    .product-card .price {
+        font-size: 13px;
+        margin-bottom: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-buttons {
+        gap: 6px;
+    }
+
+    .product-card button {
+        padding: 8px 5px;
+        font-size: 10px;
+        border-radius: 6px;
+    }
+
+
+    /* BIZ HAQIMIZDA */
+
+    .about {
+        padding: 25px 4%;
+    }
+
+    .advantages {
+        gap: 10px;
+    }
+
+    .advantages div {
+        padding: 16px;
+    }
+
+    .advantages i {
+        font-size: 22px;
+        margin-bottom: 9px;
+    }
+
+    .advantages h3 {
+        font-size: 14px;
+    }
+
+    .advantages p {
+        font-size: 12px;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        padding: 22px 4%;
+    }
+
+    footer p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =====================================================
+   JUDA KICHIK TELEFONLAR
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .product-card {
+        padding: 7px;
+    }
+
+    .product-card img {
+        height: 105px;
+    }
+
+    .product-card h3 {
+        font-size: 11px;
+    }
+
+    .product-card .price {
+        font-size: 12px;
+    }
+
+    .product-card button {
+        font-size: 9px;
+        padding: 7px 3px;
+    }
+
+    .hero-content h1 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBIL EKRANDA ORTIQCHA GORIZONTAL SCROLLNI YO'QOTISH
+===================================================== */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .product-grid > * {
+        min-width: 0;
+    }
+
+}
