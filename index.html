@@ -1,0 +1,1158 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f1e">
+
+    <title>ZIYO MOBILE | Internet Do‘kon</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <i class="fas fa-mobile-screen-button"></i>
+            ZIYO <span>MOBILE</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="#">Bosh sahifa</a>
+            <a href="#products">Mahsulotlar</a>
+            <a href="#about">Biz haqimizda</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button onclick="openCart()" aria-label="Savatchani ochish">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+            </button>
+
+            <button onclick="showLogin()" title="Admin panel" aria-label="Admin panel">
+                <i class="fas fa-user"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="subtitle">
+                ZIYO MOBILE — 6 YILLIK TAJRIBA
+            </p>
+
+            <h1>
+                HAMDA
+                <br>
+                <span>SIFAT KAFOLATI</span>
+            </h1>
+
+            <p>
+                Eng mashhur smartfonlar.
+                Ishonchli xarid.
+                Qulay narxlar.
+            </p>
+
+            <a href="#products" class="main-btn">
+                Xarid qilish
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="ziyo-mobile-telefonlar.png"
+                alt="ZIYO MOBILE mahsulotlari">
+        </div>
+
+    </section>
+
+
+    <!-- KATEGORIYALAR -->
+    <section class="brands" id="categories">
+
+        <h2>Mahsulot kategoriyalari</h2>
+
+        <div class="brand-list category-list">
+
+            <button
+                class="active"
+                onclick="filterCategory('All', this)">
+
+                <i class="fas fa-border-all"></i>
+                Barchasi
+
+            </button>
+
+            <button onclick="filterCategory('Telefonlar', this)">
+                <i class="fas fa-mobile-screen-button"></i>
+                Telefonlar
+            </button>
+
+            <button onclick="filterCategory('Soatlar', this)">
+                <i class="fas fa-clock"></i>
+                Soatlar
+            </button>
+
+            <button onclick="filterCategory('Quloqchinlar', this)">
+                <i class="fas fa-headphones"></i>
+                Quloqchinlar
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAHSULOTLAR -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="subtitle">BIZNING KATALOG</p>
+                <h2 id="catalogTitle">Barcha mahsulotlar</h2>
+            </div>
+
+            <div class="catalog-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Mahsulot qidirish...">
+
+                <select id="sortSelect">
+                    <option value="default">Saralash</option>
+                    <option value="low">Arzonidan qimmatiga</option>
+                    <option value="high">Qimmatidan arzoniga</option>
+                    <option value="name">Nomi bo‘yicha</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+    </section>
+
+
+    <!-- BIZ HAQIMIZDA -->
+    <section class="about" id="about">
+
+        <h2>Nima uchun Ziyo Mobile?</h2>
+
+        <div class="advantages">
+
+            <div>
+                <i class="fas fa-shield-halved"></i>
+                <h3>Ishonchli mahsulot</h3>
+                <p>Sifatli va kafolatli mahsulotlar.</p>
+            </div>
+
+            <div>
+                <i class="fas fa-truck-fast"></i>
+                <h3>Tez yetkazib berish</h3>
+                <p>Qulay yetkazib berish xizmati.</p>
+            </div>
+
+            <div>
+                <i class="fas fa-credit-card"></i>
+                <h3>Qulay to‘lov</h3>
+                <p>Naqd, karta va onlayn to‘lov.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="logo">
+            ZIYO <span>MOBILE</span>
+        </div>
+
+        <p>
+            © 2026 ZIYO MOBILE.
+            Barcha huquqlar himoyalangan.
+        </p>
+
+    </footer>
+
+
+    <!-- UMUMIY QORAYTIRILGAN FON -->
+    <div
+        class="overlay"
+        id="overlay"
+        onclick="closeModals()">
+    </div>
+
+
+    <!-- SAVATCHA -->
+    <aside
+        class="cart-modal"
+        id="cartModal"
+        aria-label="Savatcha"
+        aria-modal="true">
+
+        <div class="cart-drawer-header">
+
+            <div class="cart-title-wrap">
+
+                <span class="cart-title-icon">
+                    <i class="fas fa-bag-shopping"></i>
+                </span>
+
+                <div>
+                    <h2>Savatcha</h2>
+                    <p id="cartSubtitle">Tanlangan mahsulotlar</p>
+                </div>
+
+            </div>
+
+            <button
+                class="cart-close-btn"
+                onclick="closeModals()"
+                aria-label="Savatchani yopish">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-total">
+
+            <div class="cart-total-row">
+
+                <span>Jami summa</span>
+
+                <strong>
+                    <span id="cartTotal">0</span>
+                    so‘m
+                </strong>
+
+            </div>
+
+            <p class="cart-delivery-note">
+                <i class="fas fa-truck-fast"></i>
+                Yetkazib berish shartlari buyurtma vaqtida kelishiladi.
+            </p>
+
+            <button
+                class="main-btn cart-checkout-btn"
+                onclick="checkout()">
+
+                Buyurtma berish
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+            <button
+                class="cart-continue-btn"
+                onclick="closeModals()">
+
+                Xaridni davom ettirish
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- BUYURTMA OYNASI -->
+    <div
+        class="order-modal-overlay"
+        id="orderModalOverlay"
+        onclick="closeOrderModal()">
+    </div>
+
+    <div
+        class="order-modal"
+        id="orderModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="orderModalTitle">
+
+        <div class="order-modal-header">
+
+            <div class="order-modal-title">
+
+                <span class="order-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </span>
+
+                <div>
+                    <h2 id="orderModalTitle">Buyurtma berish</h2>
+                    <p>Buyurtma ma’lumotlaringizni kiriting</p>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="order-close-btn"
+                onclick="closeOrderModal()"
+                aria-label="Oynani yopish">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+        <form id="orderForm">
+
+            <div class="order-form-row">
+
+                <div class="order-form-group">
+
+                    <label for="customerName">
+                        Ism va familiya
+                    </label>
+
+                    <div class="order-input-wrap">
+                        <i class="fas fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            name="customerName"
+                            placeholder="Ismingizni kiriting"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="order-form-group">
+
+                    <label for="customerPhone">
+                        Telefon raqami
+                    </label>
+
+                    <div class="order-input-wrap">
+                        <i class="fas fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                            name="customerPhone"
+                            placeholder="+998 90 123 45 67"
+                            autocomplete="tel"
+                            required>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="order-form-group">
+
+                <label for="customerAddress">
+                    Manzil (ixtiyoriy)
+                </label>
+
+                <div class="order-input-wrap">
+                    <i class="fas fa-location-dot"></i>
+
+                    <input
+                        type="text"
+                        id="customerAddress"
+                        name="customerAddress"
+                        placeholder="Manzilingizni kiriting"
+                        autocomplete="street-address">
+                </div>
+
+            </div>
+
+            <div class="order-form-group">
+
+                <label for="orderNote">
+                    Qo‘shimcha izoh (ixtiyoriy)
+                </label>
+
+                <div class="order-input-wrap order-textarea-wrap">
+                    <i class="fas fa-comment-dots"></i>
+
+                    <textarea
+                        id="orderNote"
+                        name="orderNote"
+                        rows="3"
+                        placeholder="Qo‘shimcha ma’lumot..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="order-summary" id="checkoutOrderSummary"></div>
+
+            <button
+                type="submit"
+                class="main-btn full-btn order-submit-btn">
+
+                <i class="fas fa-paper-plane"></i>
+                Buyurtmani tasdiqlash
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ADMIN LOGIN -->
+    <div class="login-modal" id="loginModal">
+
+        <div class="modal-header">
+
+            <h2>
+                <i class="fas fa-user-shield"></i>
+                Admin kirish
+            </h2>
+
+            <button
+                type="button"
+                onclick="closeModals()"
+                aria-label="Yopish">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+        <form id="loginForm">
+
+            <label for="adminUsername">Login</label>
+
+            <input
+                type="text"
+                id="adminUsername"
+                placeholder="Admin login"
+                required>
+
+            <label for="adminPassword">Parol</label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Admin parol"
+                required>
+
+            <p id="loginError" class="error-message"></p>
+
+            <button type="submit" class="main-btn full-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                Kirish
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- MAHSULOT BATAFSIL MA'LUMOTI -->
+    <div class="details-modal" id="detailsModal">
+
+        <div class="modal-header">
+
+            <h2>Mahsulot haqida</h2>
+
+            <button
+                type="button"
+                onclick="closeModals()"
+                aria-label="Yopish">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+        <div id="productDetails"></div>
+
+    </div>
+
+
+    <!-- ADMIN PANEL -->
+    <section class="admin-panel" id="adminPanel">
+
+        <!-- ADMIN SIDEBAR -->
+        <div class="admin-sidebar">
+
+            <div class="admin-logo">
+                <i class="fas fa-mobile-screen-button"></i>
+                ZIYO <span>MOBILE</span>
+                <small>ADMIN PANEL</small>
+            </div>
+
+            <button
+                class="admin-nav active"
+                onclick="showAdminPage('dashboard', this)">
+
+                <i class="fas fa-chart-pie"></i>
+                Dashboard
+
+            </button>
+
+            <button
+                class="admin-nav"
+                onclick="showAdminPage('products', this)">
+
+                <i class="fas fa-mobile-alt"></i>
+                Mahsulotlar
+
+            </button>
+
+            <button
+                class="admin-nav"
+                onclick="showAdminPage('orders', this)">
+
+                <i class="fas fa-shopping-bag"></i>
+                Buyurtmalar
+
+            </button>
+
+            <button class="admin-logout" onclick="adminLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Chiqish
+            </button>
+
+        </div>
+
+
+        <!-- ADMIN MAIN -->
+        <div class="admin-main">
+
+            <!-- ADMIN TOPBAR -->
+            <div class="admin-topbar">
+
+                <div>
+                    <h2 id="adminPageTitle">Dashboard</h2>
+                    <p>ZIYO MOBILE boshqaruv tizimi</p>
+                </div>
+
+                <button class="back-store-btn" onclick="adminLogout()">
+                    <i class="fas fa-store"></i>
+                    Do‘konga qaytish
+                </button>
+
+            </div>
+
+
+            <!-- DASHBOARD PRO -->
+            <div class="admin-page active" id="dashboardPage">
+
+                <!-- DASHBOARD SARLAVHASI -->
+                <div class="dashboard-welcome">
+
+                    <div>
+                        <p class="dashboard-greeting">
+                            ZIYO MOBILE ADMINISTRATION
+                        </p>
+
+                        <h2>Dashboard PRO</h2>
+
+                        <p>
+                            Do‘koningiz faoliyati va savdo natijalari
+                        </p>
+                    </div>
+
+                    <div class="dashboard-date">
+                        <i class="fas fa-calendar-days"></i>
+                        <span id="dashboardCurrentDate">Bugungi sana</span>
+                    </div>
+
+                </div>
+
+
+                <!-- ASOSIY STATISTIKA -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>Jami mahsulotlar</p>
+                        <h2 id="statProducts">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-bag"></i>
+                        <p>Jami buyurtmalar</p>
+                        <h2 id="statOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <p>Kutilayotgan buyurtmalar</p>
+                        <h2 id="statPending">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-wallet"></i>
+                        <p>Umumiy tushum</p>
+                        <h2 id="statRevenue">0</h2>
+                        <small>so‘m</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-circle-check"></i>
+                        <p>Yetkazilgan buyurtmalar</p>
+                        <h2 id="statDelivered">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <p>Bugungi tushum</p>
+                        <h2 id="statRevenueToday">0</h2>
+                        <small>so‘m</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <p>Oylik tushum</p>
+                        <h2 id="statRevenueMonth">0</h2>
+                        <small>so‘m</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <p>O‘rtacha buyurtma</p>
+                        <h2 id="statAverageOrder">0</h2>
+                        <small>so‘m</small>
+                    </div>
+
+                </div>
+
+
+                <!-- SAVDO GRAFIGI -->
+                <div class="admin-box dashboard-chart-box">
+
+                    <div class="dashboard-box-heading">
+
+                        <div>
+                            <h3>
+                                <i class="fas fa-chart-area"></i>
+                                Savdo statistikasi
+                            </h3>
+
+                            <p>
+                                Do‘konning savdo natijalari
+                            </p>
+                        </div>
+
+                        <select id="salesPeriod">
+                            <option value="7">Oxirgi 7 kun</option>
+                            <option value="30">Oxirgi 30 kun</option>
+                            <option value="12">Oxirgi 12 oy</option>
+                        </select>
+
+                    </div>
+
+                    <div class="sales-chart-wrapper">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- MAHSULOTLAR VA BUYURTMALAR STATISTIKASI -->
+                <div class="dashboard-bottom-grid">
+
+                    <!-- TOP MAHSULOTLAR -->
+                    <div class="admin-box">
+
+                        <div class="dashboard-box-heading">
+
+                            <div>
+                                <h3>
+                                    <i class="fas fa-trophy"></i>
+                                    Eng ko‘p sotilgan mahsulotlar
+                                </h3>
+
+                                <p>
+                                    Sotuvlar bo‘yicha TOP mahsulotlar
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div id="topSellingProducts">
+
+                            <div class="dashboard-empty">
+
+                                <i class="fas fa-box-open"></i>
+
+                                <p>
+                                    Hozircha sotuv ma’lumotlari yo‘q.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BUYURTMALAR HOLATI -->
+                    <div class="admin-box order-status-pro">
+
+                        <div class="order-status-header">
+
+                            <div class="order-status-title">
+
+                                <div class="order-status-main-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Buyurtmalar holati</h3>
+                                    <p>Buyurtmalar taqsimoti va statistikasi</p>
+                                </div>
+
+                            </div>
+
+                            <div class="order-total-badge">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Jami buyurtmalar:</span>
+                                <strong id="statusTotalCount">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="order-status-content">
+
+                            <!-- BUYURTMA HOLATLARI -->
+                            <div class="order-status-list">
+
+                                <div class="order-status-item pending-card">
+
+                                    <div class="order-status-icon">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+
+                                    <div class="order-status-info">
+                                        <span>Kutilayotgan buyurtmalar</span>
+                                        <small>Yangi kelgan buyurtmalar</small>
+                                    </div>
+
+                                    <strong id="statusPendingCount">0</strong>
+
+                                </div>
+
+
+                                <div class="order-status-item progress-card">
+
+                                    <div class="order-status-icon">
+                                        <i class="fas fa-play-circle"></i>
+                                    </div>
+
+                                    <div class="order-status-info">
+                                        <span>Jarayondagi buyurtmalar</span>
+                                        <small>Hozirda bajarilmoqda</small>
+                                    </div>
+
+                                    <strong id="statusProgressCount">0</strong>
+
+                                </div>
+
+
+                                <div class="order-status-item delivered-card">
+
+                                    <div class="order-status-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+
+                                    <div class="order-status-info">
+                                        <span>Yetkazilgan buyurtmalar</span>
+                                        <small>Muvaffaqiyatli yakunlangan</small>
+                                    </div>
+
+                                    <strong id="statusDeliveredCount">0</strong>
+
+                                </div>
+
+
+                                <div class="order-status-item cancelled-card">
+
+                                    <div class="order-status-icon">
+                                        <i class="fas fa-times-circle"></i>
+                                    </div>
+
+                                    <div class="order-status-info">
+                                        <span>Bekor qilingan buyurtmalar</span>
+                                        <small>Bekor qilingan buyurtmalar</small>
+                                    </div>
+
+                                    <strong id="statusCancelledCount">0</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- BUYURTMA DIAGRAMMASI -->
+                            <div class="order-chart-section">
+
+                                <div class="order-donut-chart" id="orderDonutChart">
+
+                                    <div class="order-donut-center">
+                                        <i class="fas fa-shopping-bag"></i>
+                                        <strong id="donutTotalCount">0</strong>
+                                        <span>Jami</span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="order-chart-legend">
+
+                                    <div class="legend-item">
+                                        <span class="legend-color pending-color"></span>
+                                        <span>Kutilmoqda</span>
+                                        <strong id="pendingPercentage">0%</strong>
+                                    </div>
+
+                                    <div class="legend-item">
+                                        <span class="legend-color progress-color"></span>
+                                        <span>Jarayonda</span>
+                                        <strong id="progressPercentage">0%</strong>
+                                    </div>
+
+                                    <div class="legend-item">
+                                        <span class="legend-color delivered-color"></span>
+                                        <span>Yetkazildi</span>
+                                        <strong id="deliveredPercentage">0%</strong>
+                                    </div>
+
+                                    <div class="legend-item">
+                                        <span class="legend-color cancelled-color"></span>
+                                        <span>Bekor qilindi</span>
+                                        <strong id="cancelledPercentage">0%</strong>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SO‘NGGI BUYURTMALAR -->
+                <div class="admin-box">
+
+                    <div class="dashboard-box-heading">
+
+                        <div>
+                            <h3>
+                                <i class="fas fa-clock"></i>
+                                So‘nggi buyurtmalar
+                            </h3>
+
+                            <p>
+                                Yaqinda kelib tushgan buyurtmalar
+                            </p>
+                        </div>
+
+                        <button
+                            class="dashboard-view-all"
+                            onclick="showAdminPage('orders', document.querySelectorAll('.admin-nav')[2])">
+
+                            Barchasini ko‘rish
+                            <i class="fas fa-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div id="recentOrders"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAHSULOTLAR -->
+            <div class="admin-page" id="productsPage">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <h3>Mahsulotlarni boshqarish</h3>
+
+                        <p>
+                            Telefon, soat va quloqchinlarni qo‘shish,
+                            tahrirlash va o‘chirish.
+                        </p>
+                    </div>
+
+                    <button class="main-btn" onclick="openProductForm()">
+                        <i class="fas fa-plus"></i>
+                        Mahsulot qo‘shish
+                    </button>
+
+                </div>
+
+
+                <div class="admin-box">
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Rasm</th>
+                                    <th>Nomi</th>
+                                    <th>Kategoriya</th>
+                                    <th>Brend</th>
+                                    <th>Narxi</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminProductsTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUYURTMALAR -->
+            <div class="admin-page" id="ordersPage">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <h3>Buyurtmalar boshqaruvi</h3>
+
+                        <p>
+                            Mijozlar buyurtmalari va ularning holati.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-box">
+
+                    <div class="table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mijoz</th>
+                                    <th>Telefon</th>
+                                    <th>Mahsulotlar</th>
+                                    <th>Jami</th>
+                                    <th>Sana</th>
+                                    <th>Izoh</th>
+                                    <th>Holati</th>
+                                    <th>Amal</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminOrdersTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAHSULOT QO‘SHISH / TAHRIRLASH -->
+    <div
+        class="overlay product-form-overlay"
+        id="productFormOverlay"
+        onclick="closeProductForm()">
+    </div>
+
+
+    <div class="product-form-modal" id="productFormModal">
+
+        <div class="modal-header">
+
+            <h2 id="productFormTitle">Yangi mahsulot</h2>
+
+            <button
+                type="button"
+                onclick="closeProductForm()"
+                aria-label="Yopish">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="productForm">
+
+            <input type="hidden" id="editProductId">
+
+
+            <label for="productCategory">
+                Mahsulot kategoriyasi
+            </label>
+
+            <select id="productCategory" required>
+                <option value="Telefonlar">Telefonlar</option>
+                <option value="Soatlar">Soatlar</option>
+                <option value="Quloqchinlar">Quloqchinlar</option>
+            </select>
+
+
+            <label for="productName">
+                Mahsulot nomi
+            </label>
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Masalan: iPhone 16"
+                required>
+
+
+            <label for="productBrand">
+                Brend
+            </label>
+
+            <select id="productBrand" required>
+                <option value="">Brendni tanlang</option>
+                <option>Apple</option>
+                <option>Samsung</option>
+                <option>Xiaomi</option>
+                <option>Redmi</option>
+                <option>Honor</option>
+                <option>Realme</option>
+                <option>Google</option>
+                <option>JBL</option>
+                <option>Anker</option>
+                <option>Boshqa</option>
+            </select>
+
+
+            <label for="productPrice">
+                Narxi (so‘m)
+            </label>
+
+            <input
+                type="number"
+                id="productPrice"
+                min="1"
+                required>
+
+
+            <label for="productImage">
+                Mahsulot rasmi
+            </label>
+
+            <input
+                type="file"
+                id="productImage"
+                accept="image/*">
+
+
+            <img
+                id="productImagePreview"
+                alt="Tanlangan mahsulot rasmi"
+                style="
+                    display: none;
+                    width: 100%;
+                    max-height: 180px;
+                    object-fit: contain;
+                    margin-top: 12px;
+                    padding: 8px;
+                    border-radius: 12px;
+                    background: #14243a;
+                ">
+
+
+            <label for="productMemory">
+                Xotira / Model (ixtiyoriy)
+            </label>
+
+            <input
+                type="text"
+                id="productMemory"
+                placeholder="256 GB yoki GPS">
+
+
+            <label for="productColor">
+                Rang
+            </label>
+
+            <input
+                type="text"
+                id="productColor"
+                placeholder="Black">
+
+
+            <label for="productDescription">
+                Tavsif
+            </label>
+
+            <textarea
+                id="productDescription"
+                rows="3"
+                placeholder="Mahsulot haqida..."></textarea>
+
+
+            <button type="submit" class="main-btn full-btn">
+                <i class="fas fa-save"></i>
+                Saqlash
+            </button>
+
+        </form>
+
+    </div>
+
+
+  <!-- SUPABASE KUTUBXONASI -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- SUPABASE SOZLAMALARI -->
+<script src="supabase.js"></script>
+
+<!-- ASOSIY JAVASCRIPT -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2752 @@
+
+/* =====================================================
+   ZIYO MOBILE — DARK BLUE / WHITE / SKY BLUE
+===================================================== */
+
+:root {
+    --bg: #080f1e;
+    --panel: #101c30;
+    --card: #14243a;
+    --card2: #1c304c;
+    --line: #294565;
+    --blue: #168de0;
+    --sky: #25a5ff;
+    --white: #ffffff;
+    --muted: #aabbd0;
+    --danger: #d94b55;
+}
+
+
+/* =====================================================
+   UMUMIY SOZLAMALAR
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+}
+
+body.drawer-open {
+    overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+button {
+    color: inherit;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+    min-height: 80px;
+    padding: 15px 7%;
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #233651;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo i,
+.logo span {
+    color: var(--sky);
+}
+
+.navbar {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #dce7f5;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--sky);
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.header-actions button,
+.modal-header button {
+    background: var(--card2);
+    color: white;
+    border: 1px solid #345071;
+    padding: 11px 14px;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+.header-actions button:hover,
+.modal-header button:hover {
+    background: var(--blue);
+}
+
+#cartCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    margin-left: 5px;
+    border-radius: 20px;
+    background: var(--sky);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   HERO — ASOSIY QISM
+===================================================== */
+
+.hero {
+    min-height: 650px;
+    padding: 50px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: linear-gradient(
+        110deg,
+        #07152e 0%,
+        #09152e 35%,
+        #11152d 55%,
+        #21152e 78%,
+        #35182f 100%
+    );
+
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    flex: 0 0 48%;
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content .subtitle {
+    color: var(--sky);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-size: clamp(38px, 3.6vw, 58px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: #168fff;
+}
+
+.hero-content > p:not(.subtitle) {
+    color: #c4d1e4;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.hero-content .main-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 28px;
+    background: #168fe5;
+    color: #ffffff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.hero-content .main-btn:hover {
+    background: #0875c5;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 145, 255, 0.3);
+}
+
+.hero-image {
+    flex: 1;
+    height: 600px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+}
+
+.hero-image img {
+    width: 125%;
+    max-width: none;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 90% 88% at center,
+        #000 68%,
+        rgba(0, 0, 0, 0.98) 76%,
+        rgba(0, 0, 0, 0.82) 84%,
+        rgba(0, 0, 0, 0.48) 92%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 90% 88% at center,
+        #000 68%,
+        rgba(0, 0, 0, 0.98) 76%,
+        rgba(0, 0, 0, 0.82) 84%,
+        rgba(0, 0, 0, 0.48) 92%,
+        transparent 100%
+    );
+
+    animation: phoneShow 1s ease;
+}
+
+@keyframes phoneShow {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =====================================================
+   ASOSIY TUGMA
+===================================================== */
+
+.main-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.main-btn:hover {
+    background: #0874c1;
+    transform: translateY(-2px);
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   BRENDLAR
+===================================================== */
+
+.brands,
+.products-section,
+.about {
+    padding: 65px 7%;
+}
+
+.brands h2 {
+    display: flex;
+    justify-content: center;
+}
+
+.brands h2,
+.section-heading h2,
+.about h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.brand-list {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.brand-list button {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.brand-list button:hover,
+.brand-list button.active {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+
+/* =====================================================
+   MAHSULOTLAR
+===================================================== */
+
+.products-section {
+    background: #0c1728;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.catalog-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.catalog-controls input,
+.catalog-controls select {
+    background: var(--card);
+    color: white;
+    border: 1px solid #345071;
+    padding: 14px;
+    border-radius: 8px;
+    outline: none;
+}
+
+.catalog-controls input {
+    width: 250px;
+}
+
+.catalog-controls select {
+    min-width: 190px;
+}
+
+.catalog-controls option {
+    background: var(--card);
+    color: white;
+}
+
+.catalog-controls input:focus,
+.catalog-controls select:focus {
+    border-color: var(--sky);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: var(--card);
+    border: 1px solid #263f5d;
+    border-radius: 13px;
+    padding: 16px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--sky);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 8px;
+}
+
+.product-card h3 {
+    margin: 16px 0 9px;
+    font-size: 17px;
+}
+
+.product-card .brand-name {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    color: var(--sky);
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 12px;
+    background: var(--blue);
+    border: none;
+    color: white;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: #0874c1;
+}
+
+.product-card .details-btn {
+    background: var(--card2);
+    border: 1px solid #345071;
+}
+
+.product-card .details-btn:hover {
+    background: #294565;
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    text-align: center;
+    padding: 40px;
+}
+
+
+/* =====================================================
+   BIZ HAQIMIZDA VA FOOTER
+===================================================== */
+
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.advantages div {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #263f5d;
+}
+
+.advantages i {
+    color: var(--sky);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.advantages h3 {
+    margin-bottom: 10px;
+}
+
+.advantages p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+footer {
+    background: var(--panel);
+    padding: 35px 7%;
+    text-align: center;
+    color: var(--muted);
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   OVERLAY VA MODAL OYNALAR
+===================================================== */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 5, 14, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+}
+
+.cart-modal,
+.login-modal,
+.details-modal,
+.product-form-modal {
+    display: none;
+    position: fixed;
+    z-index: 201;
+    background: var(--card);
+    border: 1px solid #345071;
+    border-radius: 14px;
+    padding: 25px;
+    width: min(550px, 92%);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.login-modal,
+.details-modal,
+.product-form-modal {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: modalOpen 0.3s ease both;
+}
+
+.details-modal {
+    width: min(700px, 94%);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.modal-header button {
+    padding: 8px 12px;
+}
+
+.login-modal p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.login-modal label,
+.product-form-modal label {
+    display: block;
+    margin: 13px 0 7px;
+    color: #dce7f5;
+    font-size: 14px;
+}
+
+.login-modal input,
+.product-form-modal input,
+.product-form-modal select,
+.product-form-modal textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #0c1728;
+    color: white;
+    border: 1px solid #345071;
+    border-radius: 7px;
+    outline: none;
+}
+
+.login-modal input:focus,
+.product-form-modal input:focus,
+.product-form-modal select:focus,
+.product-form-modal textarea:focus {
+    border-color: var(--sky);
+}
+
+.product-form-modal textarea {
+    resize: vertical;
+}
+
+.error-message {
+    color: #ff7777 !important;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   BATAFSIL MA'LUMOT OYNASI
+===================================================== */
+
+.details-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.details-content img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.details-info h2 {
+    margin-bottom: 12px;
+}
+
+.details-info .detail-price {
+    color: var(--sky);
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.details-info p {
+    color: #c1cede;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.details-info button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   SAVATCHA — O'NG TOMONDAN CHIQADIGAN PANEL
+===================================================== */
+
+.cart-modal {
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: 0;
+    width: min(470px, 94vw);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid #345071;
+    border-radius: 18px 0 0 18px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateX(105%);
+    transition: transform 0.34s cubic-bezier(0.22, 0.75, 0.25, 1);
+    will-change: transform;
+    z-index: 220;
+    box-shadow: -18px 0 55px rgba(0, 0, 0, 0.3);
+}
+
+.cart-modal.active {
+    transform: translateX(0);
+}
+
+.cart-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 23px 24px;
+    background: linear-gradient(120deg, #142b47, #101c30);
+    border-bottom: 1px solid #294565;
+    flex-shrink: 0;
+}
+
+.cart-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.cart-title-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: rgba(37, 165, 255, 0.14);
+    color: var(--sky);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.cart-title-wrap h2 {
+    font-size: 21px;
+}
+
+.cart-title-wrap p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.cart-close-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #345071;
+    border-radius: 10px;
+    background: #1c304c;
+    color: #ffffff;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.cart-close-btn:hover {
+    background: var(--blue);
+    transform: rotate(90deg);
+}
+
+.cart-items {
+    padding: 8px 22px 20px;
+    overflow-y: auto;
+    flex: 1;
+    overscroll-behavior: contain;
+}
+
+.cart-items::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cart-items::-webkit-scrollbar-thumb {
+    background: #345071;
+    border-radius: 8px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #29415e;
+    animation: cartItemIn 0.25s ease both;
+}
+
+.cart-item-image-wrap {
+    width: 82px;
+    height: 82px;
+    flex: 0 0 82px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 6px;
+    display: grid;
+    place-items: center;
+}
+
+.cart-item-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info h3 {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.cart-item-unit-price {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.cart-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button {
+    background: #1c304c;
+    border: 1px solid #345071;
+    color: white;
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.quantity-controls button:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.quantity-controls span {
+    min-width: 14px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.cart-item-subtotal {
+    font-size: 12px;
+    color: var(--sky);
+    white-space: nowrap;
+}
+
+.remove-btn {
+    background: rgba(217, 75, 85, 0.12);
+    color: #ff7d86;
+    border: 1px solid rgba(217, 75, 85, 0.25);
+    border-radius: 8px;
+    padding: 9px 10px;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    background: var(--danger);
+    color: #ffffff;
+}
+
+.cart-total {
+    padding: 20px 24px 22px;
+    background: #101c30;
+    border-top: 1px solid #294565;
+    flex-shrink: 0;
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.cart-total-row > span {
+    color: #c4d2e2;
+    font-size: 14px;
+}
+
+.cart-total-row strong {
+    font-size: 19px;
+    color: var(--sky);
+    text-align: right;
+}
+
+.cart-delivery-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.cart-delivery-note i {
+    color: var(--sky);
+    margin-right: 5px;
+}
+
+.cart-checkout-btn {
+    width: 100%;
+    min-height: 49px;
+}
+
+.cart-continue-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #b8cce2;
+    padding: 13px 8px 0;
+    font-size: 13px;
+}
+
+.cart-continue-btn:hover {
+    color: var(--sky);
+}
+
+.empty-cart {
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--muted);
+}
+
+.empty-cart-icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(37, 165, 255, 0.1);
+    color: var(--sky);
+    font-size: 31px;
+    margin-bottom: 20px;
+}
+
+.empty-cart h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.empty-cart p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.continue-shopping-btn {
+    margin-top: 19px;
+    padding: 11px 17px;
+    background: #1c304c;
+    border: 1px solid #345071;
+    border-radius: 8px;
+    color: white;
+}
+
+.continue-shopping-btn:hover {
+    background: var(--blue);
+}
+
+
+/* =====================================================
+   ADMIN PANEL
+===================================================== */
+
+.admin-panel {
+    display: none;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.admin-sidebar {
+    width: 255px;
+    min-height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 17px;
+    background: var(--panel);
+    border-right: 1px solid #233651;
+    display: flex;
+    flex-direction: column;
+    z-index: 150;
+}
+
+.admin-logo {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 5px 10px 35px;
+}
+
+.admin-logo i,
+.admin-logo span {
+    color: var(--sky);
+}
+
+.admin-logo small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.admin-nav,
+.admin-logout {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    background: transparent;
+    color: #b9c9dd;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 9px;
+    transition: 0.3s;
+}
+
+.admin-nav i,
+.admin-logout i {
+    width: 25px;
+}
+
+.admin-nav:hover,
+.admin-nav.active {
+    background: var(--blue);
+    color: white;
+}
+
+.admin-logout {
+    margin-top: auto;
+    color: #ff7777;
+}
+
+.admin-logout:hover {
+    background: #39212b;
+}
+
+.admin-main {
+    margin-left: 255px;
+    padding: 30px;
+    min-width: 0;
+}
+
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-topbar h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.admin-topbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.back-store-btn {
+    padding: 11px 16px;
+    border: 1px solid #345071;
+    background: var(--card);
+    color: white;
+    border-radius: 8px;
+}
+
+.back-store-btn:hover {
+    background: var(--blue);
+}
+
+.admin-page {
+    display: none;
+}
+
+.admin-page.active {
+    display: block;
+}
+
+
+/* DASHBOARD STATISTIKASI */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 23px;
+    background: var(--card);
+    border: 1px solid #263f5d;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.stat-card i {
+    color: var(--sky);
+    font-size: 25px;
+    margin-bottom: 17px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+
+/* ADMIN JADVALLARI */
+
+.admin-box {
+    background: var(--card);
+    border: 1px solid #263f5d;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.admin-box h3 {
+    margin-bottom: 20px;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-section-heading h3 {
+    margin-bottom: 8px;
+}
+
+.admin-section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #1c304c;
+    color: var(--sky);
+    padding: 14px;
+    font-size: 13px;
+}
+
+.admin-table td {
+    padding: 13px;
+    border-bottom: 1px solid #345071;
+    font-size: 13px;
+    color: #e0eaf6;
+}
+
+.admin-table tr:hover td {
+    background: #1a2c44;
+}
+
+.admin-product-img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: white;
+    border-radius: 7px;
+    padding: 4px;
+}
+
+.table-btn {
+    border: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    margin: 3px;
+    color: white;
+}
+
+.edit-btn {
+    background: var(--blue);
+}
+
+.delete-btn {
+    background: #b83232;
+}
+
+.table-btn:hover {
+    opacity: 0.8;
+}
+
+.status-select {
+    background: #0c1728;
+    color: white;
+    border: 1px solid #345071;
+    padding: 8px;
+    border-radius: 6px;
+    max-width: 140px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    background: #294565;
+}
+
+.status-pending {
+    background: #70551b;
+}
+
+.status-progress {
+    background: #124f78;
+}
+
+.status-completed {
+    background: #17603d;
+}
+
+.status-cancelled {
+    background: #743333;
+}
+
+.empty-admin {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
+
+.recent-order {
+    padding: 13px 0;
+    border-bottom: 1px solid #345071;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.recent-order p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* =====================================================
+   MAHSULOT QO'SHISH VA TAHRIRLASH FORMASI
+===================================================== */
+
+#productFormOverlay {
+    z-index: 400 !important;
+}
+
+#productFormModal {
+    display: none;
+    z-index: 401 !important;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(550px, 94%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid #345071;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+#productFormModal input,
+#productFormModal select,
+#productFormModal textarea {
+    color: white;
+    background: #0c1728;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #345071;
+    border-radius: 7px;
+    outline: none;
+    margin-bottom: 5px;
+}
+
+#productFormModal input:focus,
+#productFormModal select:focus,
+#productFormModal textarea:focus {
+    border-color: var(--sky);
+}
+
+
+/* =====================================================
+   ANIMATSIYALAR
+===================================================== */
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes cartItemIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes adminOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#adminPanel {
+    animation: adminFadeIn 0.4s ease forwards !important;
+    transform: none !important;
+}
+
+@keyframes adminFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   BUYURTMA BERISH — PREMIUM MODAL
+===================================================== */
+
+.order-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0, 5, 14, 0.78);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.order-modal-overlay.active {
+    opacity: 1;
+}
+
+.order-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 301;
+    width: min(620px, 94%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #14243a;
+    border: 1px solid #345071;
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+    transform: translate(-50%, -46%) scale(0.96);
+    opacity: 0;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.order-modal.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.order-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.order-modal::-webkit-scrollbar-thumb {
+    background: #345071;
+    border-radius: 10px;
+}
+
+.order-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #294565;
+}
+
+.order-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.order-modal-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(37, 165, 255, 0.13);
+    color: #25a5ff;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.order-modal-title h2 {
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.order-modal-title p {
+    color: #aabbd0;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.order-modal-close {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #345071;
+    border-radius: 10px;
+    background: #1c304c;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.order-modal-close:hover {
+    background: #168de0;
+    transform: rotate(90deg);
+}
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.order-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.order-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.order-form-group label {
+    color: #dce7f5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.order-form-group label span {
+    color: #25a5ff;
+}
+
+.order-form-group input,
+.order-form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    background: #0c1728;
+    color: #ffffff;
+    border: 1px solid #345071;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.25s;
+}
+
+.order-form-group input::placeholder,
+.order-form-group textarea::placeholder {
+    color: #8296ad;
+}
+
+.order-form-group input:focus,
+.order-form-group textarea:focus {
+    border-color: #25a5ff;
+    box-shadow: 0 0 0 3px rgba(37, 165, 255, 0.1);
+}
+
+.order-form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.order-summary {
+    padding: 17px;
+    background: #0c1728;
+    border: 1px solid #294565;
+    border-radius: 11px;
+}
+
+.order-summary h3 {
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.order-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #aabbd0;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.order-summary-row strong {
+    color: #25a5ff;
+    text-align: right;
+}
+
+.order-summary-total {
+    padding-top: 12px;
+    margin-top: 13px;
+    border-top: 1px solid #294565;
+}
+
+.order-summary-total span {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.order-summary-total strong {
+    font-size: 19px;
+}
+
+.order-submit-btn {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #168de0;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.order-submit-btn:hover {
+    background: #0874c1;
+    transform: translateY(-2px);
+}
+
+.order-submit-btn:active {
+    transform: scale(0.98);
+}
+
+.order-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #aabbd0;
+    font-size: 11px;
+    text-align: center;
+}
+
+.order-security-note i {
+    color: #25a5ff;
+}
+
+.order-note-cell {
+    min-width: 180px;
+    max-width: 280px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    color: #d5e5f7;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   ADMIN PANEL — CHAP MENYUNI QOTIRISH
+===================================================== */
+
+.admin-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 255px !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 9999;
+}
+
+.admin-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+    background: #345071;
+    border-radius: 10px;
+}
+
+.admin-main {
+    margin-left: 255px !important;
+    width: calc(100% - 255px);
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   RESPONSIVE — PLANSHEET VA KICHIK EKRANLAR
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .hero-content {
+        flex: auto;
+        max-width: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 420px;
+    }
+
+    .hero-image img {
+        width: 100%;
+
+        -webkit-mask-image: radial-gradient(
+            ellipse 90% 88% at center,
+            #000 72%,
+            rgba(0, 0, 0, 0.95) 82%,
+            rgba(0, 0, 0, 0.65) 92%,
+            transparent 100%
+        );
+
+        mask-image: radial-gradient(
+            ellipse 90% 88% at center,
+            #000 72%,
+            rgba(0, 0, 0, 0.95) 82%,
+            rgba(0, 0, 0, 0.65) 92%,
+            transparent 100%
+        );
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .navbar {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 8px 0;
+    }
+
+    .advantages {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading input,
+    .catalog-controls input,
+    .catalog-controls select {
+        width: 100%;
+    }
+
+    .catalog-controls {
+        width: 100%;
+    }
+
+    .details-content {
+        grid-template-columns: 1fr;
+    }
+
+    .details-content img {
+        height: 200px;
+    }
+
+    .admin-sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        padding: 15px;
+    }
+
+    .admin-logo {
+        padding-bottom: 15px;
+    }
+
+    .admin-nav,
+    .admin-logout {
+        width: auto;
+        display: inline-block;
+        margin: 3px;
+        padding: 10px;
+    }
+
+    .admin-logout {
+        margin-top: 10px;
+    }
+
+    .admin-main {
+        margin-left: 0 !important;
+        padding: 20px 13px;
+        width: 100%;
+    }
+
+    .admin-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .admin-sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .order-modal {
+        width: 94%;
+        padding: 20px;
+        max-height: 92vh;
+    }
+
+    .order-form-row {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .order-modal-title h2 {
+        font-size: 18px;
+    }
+
+    .order-modal-header {
+        margin-bottom: 18px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brands,
+    .products-section,
+    .about {
+        padding: 40px 5%;
+    }
+
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .login-modal,
+    .details-modal,
+    #productFormModal {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+    }
+
+    .cart-modal {
+        width: 100vw;
+        border-radius: 0;
+    }
+
+    .cart-drawer-header {
+        padding: 18px;
+    }
+
+    .cart-items {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .cart-total {
+        padding: 17px 18px 20px;
+    }
+
+    .cart-item-image-wrap {
+        width: 70px;
+        height: 70px;
+        flex-basis: 70px;
+    }
+
+    .cart-item-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+}
+
+
+/* =====================================================
+   HARAKATNI KAMAYTIRISH SOZLAMASI
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =====================================================
+   ZIYO MOBILE — ADMIN DASHBOARD PRO
+===================================================== */
+
+#dashboardPage {
+    animation: dashboardFadeIn 0.35s ease;
+}
+
+#dashboardPage .dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+    padding: 25px;
+    background: linear-gradient(120deg, #142b47, #101c30);
+    border: 1px solid #294565;
+    border-radius: 14px;
+}
+
+#dashboardPage .dashboard-header h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+#dashboardPage .dashboard-header p,
+#dashboardCurrentDate {
+    color: #aabbd0;
+    font-size: 13px;
+}
+
+
+/* STATISTIK KARTALARI */
+
+#dashboardPage .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+#dashboardPage .stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 22px;
+    background: linear-gradient(145deg, #142b47, #101c30);
+    border: 1px solid #294565;
+    border-radius: 14px;
+    transition: 0.25s ease;
+}
+
+#dashboardPage .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #25a5ff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+#dashboardPage .stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -35px;
+    bottom: -45px;
+    border-radius: 50%;
+    background: rgba(37, 165, 255, 0.07);
+}
+
+#dashboardPage .stat-card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: rgba(37, 165, 255, 0.13);
+    color: #25a5ff;
+    font-size: 19px;
+}
+
+#dashboardPage .stat-card p {
+    color: #aabbd0;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+#dashboardPage .stat-card h2 {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* DASHBOARD BO'LIMLARI */
+
+#dashboardPage .admin-box {
+    background: #101c30;
+    border: 1px solid #294565;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+#dashboardPage .admin-box h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+#dashboardPage .admin-box h3 i {
+    color: #25a5ff;
+}
+
+
+/* SAVDO GRAFIGI */
+
+#salesChart {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 260px;
+    background: #0c1728;
+    border: 1px solid #263f5d;
+    border-radius: 11px;
+    padding: 12px;
+}
+
+#salesPeriod {
+    padding: 10px 13px;
+    background: #14243a;
+    color: #ffffff;
+    border: 1px solid #345071;
+    border-radius: 8px;
+    outline: none;
+}
+
+#salesPeriod:focus {
+    border-color: #25a5ff;
+}
+
+
+/* ENG KO'P SOTILGAN MAHSULOTLAR */
+
+#topSellingProducts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#topSellingProducts > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px;
+    background: #14243a;
+    border: 1px solid #294565;
+    border-radius: 9px;
+}
+
+#topSellingProducts p,
+#topSellingProducts span {
+    color: #aabbd0;
+    font-size: 13px;
+}
+
+#topSellingProducts strong {
+    color: #25a5ff;
+}
+
+
+/* =====================================================
+   BUYURTMALAR HOLATI — NEON GLASS PRO
+===================================================== */
+
+#dashboardPage .order-status-pro {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(37, 165, 255, 0.09),
+            transparent 35%
+        ),
+        linear-gradient(145deg, #14243a, #0e1b2e);
+    border: 1px solid #294b6d;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.16);
+}
+
+
+/* HEADER */
+
+.order-status-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(77, 119, 160, 0.25);
+}
+
+.order-status-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.order-status-main-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: rgba(37, 165, 255, 0.13);
+    border: 1px solid rgba(37, 165, 255, 0.2);
+    color: #35b3ff;
+    font-size: 21px;
+    box-shadow: 0 0 20px rgba(37, 165, 255, 0.08);
+}
+
+.order-status-title h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.order-status-title p {
+    color: #91a9c4;
+    font-size: 12px;
+}
+
+.order-total-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    background: rgba(37, 165, 255, 0.09);
+    border: 1px solid rgba(37, 165, 255, 0.2);
+    border-radius: 10px;
+    color: #a9c4df;
+    font-size: 12px;
+}
+
+.order-total-badge i {
+    color: #35b3ff;
+}
+
+.order-total-badge strong {
+    color: #ffffff;
+    font-size: 17px;
+}
+
+
+/* ASOSIY QISM */
+
+.order-status-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+    align-items: center;
+    gap: 35px;
+}
+
+
+/* CHAP TOMON — HOLATLAR */
+
+#dashboardPage .order-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+#dashboardPage .order-status-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 15px 17px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: #142b43;
+    transition: 0.25s ease;
+}
+
+#dashboardPage .order-status-item:hover {
+    transform: translateX(5px);
+}
+
+.order-status-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.order-status-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.order-status-info span {
+    color: #f2f7ff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.order-status-info small {
+    color: #91a9c4;
+    font-size: 11px;
+}
+
+#dashboardPage .order-status-item > strong {
+    font-size: 23px;
+    font-weight: 800;
+    min-width: 30px;
+    text-align: right;
+}
+
+
+/* KUTILMOQDA — SARI */
+
+#dashboardPage .pending-card {
+    background: linear-gradient(
+        110deg,
+        rgba(255, 184, 54, 0.12),
+        rgba(20, 43, 67, 0.85)
+    );
+    border-color: rgba(255, 184, 54, 0.22);
+}
+
+.pending-card .order-status-icon {
+    color: #ffbd4a;
+    background: rgba(255, 184, 54, 0.14);
+}
+
+.pending-card > strong {
+    color: #ffbd4a;
+}
+
+
+/* JARAYONDA — KO'K */
+
+#dashboardPage .progress-card {
+    background: linear-gradient(
+        110deg,
+        rgba(37, 165, 255, 0.13),
+        rgba(20, 43, 67, 0.85)
+    );
+    border-color: rgba(37, 165, 255, 0.23);
+}
+
+.progress-card .order-status-icon {
+    color: #35b3ff;
+    background: rgba(37, 165, 255, 0.14);
+}
+
+.progress-card > strong {
+    color: #35b3ff;
+}
+
+
+/* YETKAZILDI — YASHIL */
+
+#dashboardPage .delivered-card {
+    background: linear-gradient(
+        110deg,
+        rgba(43, 207, 137, 0.12),
+        rgba(20, 43, 67, 0.85)
+    );
+    border-color: rgba(43, 207, 137, 0.22);
+}
+
+.delivered-card .order-status-icon {
+    color: #39d69a;
+    background: rgba(43, 207, 137, 0.14);
+}
+
+.delivered-card > strong {
+    color: #39d69a;
+}
+
+
+/* BEKOR QILINGAN — QIZIL */
+
+#dashboardPage .cancelled-card {
+    background: linear-gradient(
+        110deg,
+        rgba(255, 89, 105, 0.12),
+        rgba(20, 43, 67, 0.85)
+    );
+    border-color: rgba(255, 89, 105, 0.22);
+}
+
+.cancelled-card .order-status-icon {
+    color: #ff7180;
+    background: rgba(255, 89, 105, 0.14);
+}
+
+.cancelled-card > strong {
+    color: #ff7180;
+}
+
+
+/* O'NG TOMON — DIAGRAMMA */
+
+.order-chart-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px;
+}
+
+
+/* DOIRAVIY DIAGRAMMA */
+
+.order-donut-chart {
+    --pending: 0%;
+    --progress: 0%;
+    --delivered: 0%;
+    --cancelled: 0%;
+
+    position: relative;
+    width: 205px;
+    height: 205px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #ffbd4a 0% var(--pending),
+        #35b3ff var(--pending) calc(var(--pending) + var(--progress)),
+        #39d69a calc(var(--pending) + var(--progress)) calc(var(--pending) + var(--progress) + var(--delivered)),
+        #ff7180 calc(var(--pending) + var(--progress) + var(--delivered)) 100%
+    );
+
+    box-shadow:
+        0 0 25px rgba(37, 165, 255, 0.1),
+        0 0 50px rgba(37, 165, 255, 0.04);
+
+    transition: background 0.4s ease;
+}
+
+
+/* DIAGRAMMA ICHKI QISMI */
+
+.order-donut-chart::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    background: #101e32;
+    border: 1px solid rgba(87, 132, 175, 0.2);
+    border-radius: 50%;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.25);
+}
+
+.order-donut-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.order-donut-center i {
+    color: #35b3ff;
+    font-size: 19px;
+    margin-bottom: 2px;
+}
+
+.order-donut-center strong {
+    color: #ffffff;
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.order-donut-center span {
+    color: #91a9c4;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* DIAGRAMMA LEGENDASI */
+
+.order-chart-legend {
+    width: 100%;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.legend-item {
+    display: grid;
+    grid-template-columns: 10px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    color: #b6c9df;
+    font-size: 12px;
+}
+
+.legend-color {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.pending-color {
+    background: #ffbd4a;
+    box-shadow: 0 0 9px rgba(255, 189, 74, 0.5);
+}
+
+.progress-color {
+    background: #35b3ff;
+    box-shadow: 0 0 9px rgba(53, 179, 255, 0.5);
+}
+
+.delivered-color {
+    background: #39d69a;
+    box-shadow: 0 0 9px rgba(57, 214, 154, 0.5);
+}
+
+.cancelled-color {
+    background: #ff7180;
+    box-shadow: 0 0 9px rgba(255, 113, 128, 0.5);
+}
+
+.legend-item strong {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 35px;
+    text-align: right;
+}
+
+
+/* =====================================================
+   SO'NGGI BUYURTMALAR
+===================================================== */
+
+#recentOrders {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+#recentOrders .recent-order {
+    padding: 15px 0;
+    border-bottom: 1px solid #294565;
+}
+
+#recentOrders .recent-order:last-child {
+    border-bottom: none;
+}
+
+#recentOrders .recent-order strong {
+    color: #ffffff;
+}
+
+#recentOrders .recent-order p {
+    color: #aabbd0;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* BO'SH MA'LUMOTLAR */
+
+#dashboardPage .empty-admin {
+    padding: 30px 15px;
+    color: #aabbd0;
+    text-align: center;
+}
+
+
+/* DASHBOARD ANIMATSIYASI */
+
+@keyframes dashboardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   DASHBOARD RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    #dashboardPage .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .order-status-content {
+        grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+        gap: 20px;
+    }
+
+    .order-donut-chart {
+        width: 180px;
+        height: 180px;
+    }
+
+    .order-donut-chart::before {
+        width: 128px;
+        height: 128px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .order-status-content {
+        grid-template-columns: 1fr;
+    }
+
+    .order-chart-section {
+        display: grid;
+        grid-template-columns: auto minmax(150px, 1fr);
+        gap: 25px;
+        justify-items: center;
+    }
+
+    .order-chart-legend {
+        margin-top: 0;
+        max-width: 250px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #dashboardPage .dashboard-header {
+        padding: 18px;
+    }
+
+    #dashboardPage .dashboard-header h2 {
+        font-size: 21px;
+    }
+
+    #dashboardPage .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #dashboardPage .stat-card {
+        min-height: 125px;
+        padding: 15px;
+    }
+
+    #dashboardPage .stat-card h2 {
+        font-size: 21px;
+    }
+
+    #dashboardPage .admin-box {
+        padding: 15px;
+    }
+
+    #salesChart {
+        min-height: 210px;
+    }
+
+    #dashboardPage .order-status-pro {
+        padding: 17px;
+    }
+
+    .order-status-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 19px;
+        padding-bottom: 18px;
+    }
+
+    .order-total-badge {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .order-status-title h3 {
+        font-size: 17px;
+    }
+
+    #dashboardPage .order-status-item {
+        padding: 13px 12px;
+        gap: 10px;
+    }
+
+    .order-status-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .order-status-info span {
+        font-size: 12px;
+    }
+
+    .order-status-info small {
+        font-size: 10px;
+    }
+
+    #dashboardPage .order-status-item > strong {
+        font-size: 20px;
+    }
+
+    .order-chart-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .order-donut-chart {
+        width: 185px;
+        height: 185px;
+    }
+
+    .order-donut-chart::before {
+        width: 132px;
+        height: 132px;
+    }
+
+    .order-chart-legend {
+        width: 100%;
+        max-width: 300px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    #dashboardPage .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-status-title {
+        gap: 10px;
+    }
+
+    .order-status-main-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .order-status-info small {
+        display: none;
+    }
+
+}
+
+
+/* =====================================================
+   HARAKATNI KAMAYTIRISH
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
